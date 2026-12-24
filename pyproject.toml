@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "pandora"
+name = "Pandora"
 version = "1.0.0"
-description = "Pandora project"
+description = "Multimodal connectivity-based parcellations and connectomes analysis"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 license = { file = "LICENSE" }
