@@ -1,0 +1,37 @@
+[workspace]
+channels = ["conda-forge", "https://brainvisa.info/neuro-forge"]
+name = "pandora"
+platforms = ["linux-64", { name = "linux-64-cuda", platform = "linux-64", cuda = "12.8" }]
+version = "1.0.0"
+
+[tasks]
+
+[dependencies]
+# We need a python version that is compatible with pytorch
+python = ">=3.11,<3.13"
+soma = "*"
+anatomist = "*"
+scipy = ">=1.17.1,<2"
+scikit-learn = ">=1.9.0,<2"
+optuna = "*"
+seaborn = "*"
+
+[feature.gpu]
+platforms = ["linux-64-cuda"]
+
+[feature.gpu.dependencies]
+pytorch-gpu = "*"
+cuda-version = "12.8.*"
+
+[feature.cpu]
+platforms = ["linux-64"]
+
+[feature.cpu.dependencies]
+pytorch-cpu = "*"
+
+[environments]
+cpu = ["cpu"]
+gpu = ["gpu"]
+
+[pypi-dependencies]
+pandora = { path = ".", editable = true }

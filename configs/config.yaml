@@ -1,0 +1,45 @@
+########################
+# General paths
+########################
+save_dir: # mandatory - everything will be saved inside
+min_sample_size: 30 # recommanded - regions with less vertices will be discarded for various pipelines
+mesh: # mandatory - put full path (.gii) for one subject and replace subject's ID with {subject}. If given, {inflated} will be evaluated as '.inflated'
+phenotypes: # add as many phenotypes as you want
+  phenotype1: # put full path (.gii) for one subject and replace subject's ID with {subject}
+subjects: # lists of subjects (.txt), examples in subjects_lists
+  default: # mandatory
+  discovery: # recommanded - train group for various pipelines, will usually default to 'auto' group of 100 random subjects
+  test: # optional - for predicton pipeline
+  analysis: # optional - for analysis pipeline
+########################
+# Parcellations
+########################
+parcellations: # Some are provided, but add as many parcellations as you want
+  pandora: # key that will be used in Pandora package
+    name: pandora # optional - name that will be used on disk
+    exclude_labels: [0, 170] # recommanded - labels to exclude for many pipeline, usually medial wall regions
+    texture: "{atlas_dir}/pandora/pandora.gii"  # mandatory - path to texture (.gii), use {subject} if individual texture
+    nomenclature: "{atlas_dir}/pandora/pandora.json"  # recommanded
+  schaefer400:
+    exclude_labels: [0]
+    texture: "{atlas_dir}/schaefer400/Schaefer2018_400Parcels_Kong2022_17Networks_order.dlabel.gii"
+    nomenclature: "{atlas_dir}/schaefer400/Schaefer2018_400Parcels_Kong2022_17Networks_order.dlabel_fakenom.txt"
+  constellation:
+    exclude_labels: [0, 211]
+    texture: "{atlas_dir}/constellation-mrtrix-2.2/constellation-mrtrix-multimodal-2.2.gii"
+    nomenclature: "{atlas_dir}/constellation-mrtrix-2.2/constellation-mrtrix-multimodal-2.2.txt"
+  # Need to check License
+  # glasser:
+  #   exclude_labels: [0, 182]
+  #   texture: "{atlas_dir}/glasser/bh.r.HCPMMP1.gii"
+  #   nomenclature: "{atlas_dir}/glasser/nomenclature_HCPMMP1.txt"
+########################
+# Optional paths
+########################
+template: # optional - to override the templates
+  landmarks:
+  patch:
+  mask:
+prediction: # optional - for prediction pipeline
+  behavior: # scores (.csv), id column should be 'Subject'
+  phenotypes: # covariates (.csv), id column should be 'Subject'
